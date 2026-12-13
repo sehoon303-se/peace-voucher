@@ -351,8 +351,8 @@ body::before{
 
 /* 도장 */
 .stamp{
-  position:absolute;right:2px;bottom:4px;z-index:4;
-  width:96px;height:96px;border-radius:50%;
+  position:absolute;right:8px;bottom:6px;z-index:4;
+  width:92px;height:92px;border-radius:50%;
   display:grid;place-items:center;text-align:center;
   color:var(--stamp,#A61B3D);border:3px solid currentColor;
   background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0));
@@ -377,7 +377,7 @@ body::before{
 }
 .voucher.is-approved{animation:thud .5s ease-out both}
 @keyframes thud{0%{transform:scale(1)}22%{transform:scale(.982) translateY(3px)}55%{transform:scale(1.006)}100%{transform:scale(1)}}
-.voucher.is-approved .v-gift{box-shadow:inset 0 0 0 1.5px rgba(201,163,78,.85), 0 0 22px -6px rgba(201,163,78,.6)}
+.voucher.is-approved .v-gift{box-shadow:inset 0 0 0 1.5px rgba(201,163,78,.85), 0 0 22px -6px rgba(201,163,78,.6);padding-right:96px}
 
 /* 테마 */
 .voucher[data-theme="reconcile"]{--c1:#FDF5E6;--c2:#F6E4C6;--vink:#41101F;--accent:#8C1C3A;--soft:rgba(140,28,58,.09);--stamp:#A61B3D;--notch:#F4EADA}

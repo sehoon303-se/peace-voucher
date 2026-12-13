@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>권리증 · 마음을 권리로 만들어 보내세요</title>
+<meta name="description" content="무료로 권리증을 만들어 카톡으로 보내세요. 받는 사람이 승인하면 약속과 선물이 열립니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎟️ 무료 권리증 — 마음을 권리로 만들어 보내세요">
+<meta property="og:description" content="화해권, 면제권, 자유권… 받는 사람이 승인하면 약속이 열리는 선물용 디지털 권리증. 무료로 30초 만에.">
+<meta property="og:url" content="https://sehoon303-se.github.io/peace-voucher/">
+<meta property="og:image" content="https://sehoon303-se.github.io/peace-voucher/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF5EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238C1C3A'/%3E%3Cpath d='M18 24h28a4 4 0 0 1 4 4v3a5 5 0 0 0 0 10v3a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4v-3a5 5 0 0 0 0-10v-3a4 4 0 0 1 4-4z' fill='%23FBF5EA'/%3E%3Ccircle cx='26' cy='30' r='2.6' fill='%238C1C3A'/%3E%3Ccircle cx='26' cy='38' r='2.6' fill='%238C1C3A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap" id="wrap">
+
+  <!-- ================= 보내는 사람 화면 ================= -->
+  <main id="senderScreen" class="screen">
+    <header class="hero">
+      <div class="hero-badge">🎟️</div>
+      <h1 class="hero-title">마음을 <em>권리</em>로 만들어<br>보내 보세요</h1>
+      <p class="hero-sub">무료 · 가입 없음 · 30초면 완성<br>받는 사람이 <b>승인</b>을 누르면 약속이 열려요</p>
+    </header>
+
+    <section class="block">
+      <div class="block-head">
+        <span class="step">1</span>
+        <h2>어떤 권리증을 보낼까요?</h2>
+      </div>
+      <div class="type-grid" id="typeGrid" role="radiogroup" aria-label="권리증 종류"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <span class="step">2</span>
+        <h2>미리 보기</h2>
+        <span class="hint">입력하면 실시간으로 바뀌어요</span>
+      </div>
+      <div id="previewMount" aria-live="polite"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <span class="step">3</span>
+        <h2>누구에게, 무슨 말을</h2>
+      </div>
+      <div class="fields">
+        <label class="field">
+          <span>받는 분 이름 <i class="req">*</i></span>
+          <input id="inTo" type="text" maxlength="20" placeholder="예) 자기야 / 엄마 / 김대리" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>보내는 분 이름 <i class="req">*</i></span>
+          <input id="inFrom" type="text" maxlength="20" placeholder="예) 세훈 / 남편 / 팀장" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>한마디 메시지</span>
+          <textarea id="inMsg" rows="3" maxlength="160" placeholder="예) 어제는 미안했어. 이 권리증으로 한 번만 봐줘!"></textarea>
+          <span class="counter"><b id="msgCount">0</b>/160</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <span class="step">4</span>
+        <h2>승인하면 열리는 약속</h2>
+      </div>
+      <div class="chip-row" id="giftChips"></div>
+      <div class="field field-custom hidden" id="giftCustomWrap">
+        <input id="inGift" type="text" maxlength="40" placeholder="직접 입력 (예) 1박 2일 드라이브)">
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <span class="step">5</span>
+        <h2>음악 분위기</h2>
+        <button class="btn-audio" id="bgmPreview" type="button" aria-pressed="false">
+          <span id="bgmPreviewIcon">▶</span> 들어보기
+        </button>
+      </div>
+      <div class="bgm-row" id="bgmRow"></div>
+    </section>
+
+    <div class="cta-area">
+      <button class="btn-primary" id="makeBtn" type="button">
+        <span>권리증 링크 만들기</span>
+        <span class="btn-arrow">→</span>
+      </button>
+      <p class="fine">무료입니다. 링크 하나로 바로 전달돼요.</p>
+    </div>
+
+    <div id="resultPanel" class="result hidden" aria-live="polite">
+      <div class="result-head">
+        <span class="ok-dot"></span>
+        <strong>권리증이 완성됐어요!</strong>
+      </div>
+      <p class="result-desc">아래 링크를 카톡에 붙여넣으면 카드 미리보기와 함께 전달됩니다.</p>
+      <div class="link-box">
+        <input id="linkOut" type="text" readonly aria-label="권리증 링크">
+      </div>
+      <div class="result-actions">
+        <button class="btn-primary btn-sm" id="copyBtn" type="button">링크 복사</button>
+        <button class="btn-ghost btn-sm hidden" id="shareBtn" type="button">카톡으로 보내기</button>
+      </div>
+      <button class="btn-link" id="openReceiverBtn" type="button">받는 사람 화면 바로 열어보기 →</button>
+    </div>
+
+    <footer class="foot">
+      <p class="foot-note">이 서비스는 무료로 운영되며, 하단의 제휴·광고 링크를 통해<br>작은 수익이 발생할 수 있습니다.</p>
+      <p class="foot-copy">PEACE VOUCHER · 선물용 권리증 프로토타입</p>
+    </footer>
+  </main>
+
+  <!-- ================= 받는 사람 화면 ================= -->
+  <main id="receiverScreen" class="screen hidden">
+    <header class="env-head">
+      <div class="env">
+        <div class="env-body"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">❤</div>
+      </div>
+      <p class="env-kicker">FROM</p>
+      <p class="env-from" id="envFrom">보내는 분</p>
+      <p class="env-line">님이 마음을 담아 보냈어요</p>
+      <button class="btn-audio on" id="musicBtn" type="button" aria-pressed="false">
+        <span id="musicIcon">🎵</span> <span id="musicLabel">음악 켜기</span>
+      </button>
+    </header>
+
+    <div class="card-stage">
+      <div id="voucherMount"></div>
+    </div>
+
+    <div class="receive-actions" id="approveArea">
+      <button class="btn-primary btn-stamp" id="approveBtn" type="button">
+        <span>승인하기 · 도장 쾅! ❤️</span>
+      </button>
+      <button class="btn-ghost" id="laterBtn" type="button">조금만 더 생각해볼게 😅</button>
+    </div>
+
+    <div id="approvedPanel" class="approved hidden" aria-live="polite">
+      <div class="approved-top">
+        <span class="approved-emoji">🎉</span>
+        <div>
+          <h3>공식 승인 완료</h3>
+          <p id="approvedDesc">약속이 열렸습니다. 화면을 캡처해 두면 언제든 증빙이 돼요.</p>
+        </div>
+      </div>
+      <div class="save-tip">
+        <span>📸</span>
+        <p><b>캡처해서 간직하세요.</b> 이 화면을 받는 분이 저장하면 도장 찍힌 권리증이 그대로 남아요.</p>
+      </div>
+      <button class="btn-link" id="notifySenderBtn" type="button">보낸 사람에게 "승인했어" 알려주기 →</button>
+    </div>
+
+    <!-- 광고 슬롯 1: 제휴 선물 추천 -->
+    <section class="ad-slot affiliate" id="affiliateSlot">
+      <div class="ad-kicker">AD · 제휴</div>
+      <h3 class="ad-title">화해에 작은 선물 하나 더할까요? 🌸</h3>
+      <p class="ad-desc">말로만 미안하다면, 손에 잡히는 게 하나 있으면 더 좋아요.</p>
+      <div class="affiliate-grid">
+        <button class="aff-card" data-aff="꽃다발" type="button">
+          <span class="aff-emoji">💐</span>
+          <span class="aff-name">꽃다발</span>
+          <span class="aff-price">1만 5천원대~</span>
+        </button>
+        <button class="aff-card" data-aff="케이크" type="button">
+          <span class="aff-emoji">🎂</span>
+          <span class="aff-name">케이크</span>
+          <span class="aff-price">2만원대~</span>
+        </button>
+        <button class="aff-card" data-aff="커피 기프티콘" type="button">
+          <span class="aff-emoji">☕</span>
+          <span class="aff-name">커피 기프티콘</span>
+          <span class="aff-price">4천원대~</span>
+        </button>
+      </div>
+      <p class="ad-foot">이 자리는 쿠팡 파트너스 링크로 교체되면 수익이 발생합니다.</p>
+    </section>
+
+    <!-- 광고 슬롯 2: 스폰서 배너 -->
+    <section class="ad-slot sponsor" id="sponsorSlot">
+      <div class="ad-kicker">AD · 스폰서</div>
+      <a class="sponsor-banner" href="https://sehoon303-se.github.io/changwon-benefit/" target="_blank" rel="noopener">
+        <span class="sponsor-badge">창원</span>
+        <span class="sponsor-body">
+          <strong>창원맘 혜택 레이더</strong>
+          <small>창원 지역 혜택·이벤트를 한 번에 모아 보는 서비스</small>
+        </span>
+        <span class="sponsor-arrow">↗</span>
+      </a>
+      <button class="ad-inquire" id="adInquireBtn" type="button">여기에 광고를 실을 수 있어요 · 광고 문의</button>
+    </section>
+
+    <div class="viral">
+      <button class="btn-primary btn-viral" id="viralBtn" type="button">나도 무료로 권리증 만들어 보내기 →</button>
+      <p class="fine">무료 · 가입 없음 · 30초</p>
+    </div>
+
+    <footer class="foot">
+      <p class="foot-note">이 서비스는 무료로 운영되며, 하단의 제휴·광고 링크를 통해<br>작은 수익이 발생할 수 있습니다.</p>
+      <p class="foot-copy">PEACE VOUCHER · 선물용 권리증 프로토타입</p>
+    </footer>
+  </main>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" type="button" aria-label="닫기">✕</button>
+    <div class="modal-emoji" id="modalEmoji">🎁</div>
+    <h3 id="modalTitle">안내</h3>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

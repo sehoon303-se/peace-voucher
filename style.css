@@ -299,7 +299,7 @@ body::before{
 }
 .v-notch::before{left:-10px}
 .v-notch::after{right:-10px}
-.voucher > *:not(.v-frame):not(.v-notch){position:relative;z-index:3}
+.voucher > *:not(.v-frame):not(.v-notch):not(.stamp){position:relative;z-index:3}
 
 .v-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .v-brand{font-size:8.5px;letter-spacing:.3em;font-weight:800;color:var(--accent);opacity:.85}
@@ -343,14 +343,16 @@ body::before{
 .v-gift-value{font-size:13px;font-weight:800;color:var(--vink);letter-spacing:-0.02em}
 .v-foot{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  margin-top:16px;font-size:9.5px;letter-spacing:.04em;color:var(--accent);opacity:.7;
+  margin-top:16px;padding-right:86px;
+  font-size:9.5px;letter-spacing:.04em;color:var(--accent);opacity:.7;
 }
+.v-foot .v-no{display:none}
 .v-no{font-family:ui-monospace,monospace}
 
 /* 도장 */
 .stamp{
-  position:absolute;right:12px;bottom:52px;z-index:4;
-  width:104px;height:104px;border-radius:50%;
+  position:absolute;right:2px;bottom:4px;z-index:4;
+  width:96px;height:96px;border-radius:50%;
   display:grid;place-items:center;text-align:center;
   color:var(--stamp,#A61B3D);border:3px solid currentColor;
   background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0));
